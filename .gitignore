@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Competition data
+Train.csv
+test*.csv
+sample_submission*.csv
+
+# Submission files
+KaggleWars_FINAL_submission.csv
+KaggleWars_*candidate.csv
+submission*.csv
+
+# Local settings and secrets
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
