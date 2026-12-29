@@ -13,7 +13,12 @@ from sklearn.metrics import f1_score, accuracy_score
 
 print("Loading training data...")
 
-train = pd.read_csv("Train.csv")
+from pathlib import Path
+
+DATA_DIR = Path(__file__).resolve().parents[2]
+OUTPUT_DIR = DATA_DIR / "validation_v2"
+
+train = pd.read_csv(DATA_DIR / "Train.csv")
 
 print("Training shape:", train.shape)
 
@@ -256,13 +261,15 @@ for class_id in range(11):
         oof_probabilities[:, class_id]
     )
 
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
 output.to_csv(
-    "validation_v2/lightgbm_oof_probabilities.csv",
+    OUTPUT_DIR / "lightgbm_oof_probabilities.csv",
     index=False
 )
 
 results_df.to_csv(
-    "validation_v2/lightgbm_fold_results.csv",
+    OUTPUT_DIR / "lightgbm_fold_results.csv",
     index=False
 )
 

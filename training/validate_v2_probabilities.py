@@ -12,7 +12,8 @@ from train_kagglewars_v2 import (
     predict_probabilities,
 )
 
-DATA_DIR = Path(__file__).resolve().parent
+# Competition data and validation outputs are kept outside the Git repository.
+DATA_DIR = Path(__file__).resolve().parents[2]
 TRAIN_FILE = DATA_DIR / "Train.csv"
 OUTPUT_DIR = DATA_DIR / "validation_v2"
 

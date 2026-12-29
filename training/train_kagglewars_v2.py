@@ -836,11 +836,11 @@ def predict_classes(train, other):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--data-dir",
-        type=Path,
-        default=Path.cwd(),
-        help="Folder containing the original Kaggle CSVs",
-    )
+    "--data-dir",
+    type=Path,
+    default=Path(__file__).resolve().parents[2],
+    help="Folder containing the original Kaggle CSVs",
+)
     parser.add_argument(
         "--output", type=Path, help="Destination for the submission CSV"
     )
@@ -867,8 +867,8 @@ def main():
             f"Holdout rows: {len(truth):,}  Macro-F1: {f1_score(truth, predicted, average='macro'):.5f}  Accuracy: {accuracy_score(truth, predicted):.5f}"
         )
         return
-    test = pd.read_csv(args.data_dir / "test__1_.csv", dtype={"id": str})
-    sample = pd.read_csv(args.data_dir / "sample_submission__4_.csv", dtype={"id": str})
+    test = pd.read_csv(args.data_dir / "test (1).csv", dtype={"id": str})
+    sample = pd.read_csv(args.data_dir / "sample_submission (4).csv", dtype={"id": str})
     if (
         list(sample.columns) != ["id", "target"]
         or not test.id.equals(sample.id)
